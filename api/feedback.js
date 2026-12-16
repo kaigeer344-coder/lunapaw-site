@@ -1,11 +1,47 @@
 const SUPPORT_EMAIL = "chenka1020@163.com";
 
+const ALLOWED_ORIGINS = new Set([
+  "https://lunapaw-site-eight.vercel.app",
+  "https://kaigeer344-coder.github.io"
+]);
+
 const CATEGORY_LABELS = {
   feature: "Feature Idea",
   bug: "Bug Report",
   tarot: "Tarot & Cards",
   other: "General Feedback"
 };
+
+const RATE_WINDOW_MS = 600_000;
+const RATE_MAX_REQUESTS = 5;
+const rateBuckets = new Map();
+
+function getClientIp(req) {
+  const realIp = req.headers["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) return realIp.trim();
+  const fwd = req.headers["x-forwarded-for"];
+  if (typeof fwd === "string" && fwd.trim()) return fwd.split(",")[0].trim();
+  return "unknown";
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [k, entry] of rateBuckets) {
+      if (now - entry.windowStart >= RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+  }
+  const existing = rateBuckets.get(ip);
+  if (!existing || now - existing.windowStart >= RATE_WINDOW_MS) {
+    rateBuckets.set(ip, { windowStart: now, count: 1 });
+    return true;
+  }
+  if (existing.count >= RATE_MAX_REQUESTS) {
+    return false;
+  }
+  existing.count += 1;
+  return true;
+}
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -29,10 +65,18 @@ function parseOptionalEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "";
 }
 
-export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  res.setHeader("Vary", "Origin");
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
   res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type,X-Lunapaw-Client");
+}
+
+export default async function handler(req, res) {
+  applyCors(req, res);
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -41,8 +85,28 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "method_not_allowed" });
   }
 
+  const origin = req.headers.origin;
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return res.status(403).json({ ok: false, error: "forbidden_origin" });
+  }
+
+  const expectedClient = (process.env.LUNAPAW_CLIENT_TOKEN || "ios-v1").trim();
+  const clientHeader = String(req.headers["x-lunapaw-client"] || "").trim();
+  if (clientHeader !== expectedClient) {
+    return res.status(403).json({ ok: false, error: "unauthorized_client" });
+  }
+
+  const ip = getClientIp(req);
+  if (!checkRateLimit(ip)) {
+    res.setHeader("Retry-After", "600");
+    return res.status(429).json({ ok: false, error: "rate_limited" });
+  }
+
   try {
     const body = req.body || {};
+    if (typeof body !== "object" || Array.isArray(body)) {
+      return res.status(400).json({ ok: false, error: "invalid_body" });
+    }
     const rawMessage = String(body.message ?? "").trim();
     if (rawMessage.length < 3) {
       return res.status(400).json({ ok: false, error: "message_too_short" });
@@ -117,12 +181,12 @@ export default async function handler(req, res) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${resendKey}`
         },
+        signal: AbortSignal.timeout(12_000),
         body: JSON.stringify(payload)
       });
 
       if (!upstream.ok) {
-        const errText = await upstream.text();
-        return res.status(502).json({ ok: false, error: `resend_http_${upstream.status}`, detail: errText.slice(0, 200) });
+        return res.status(502).json({ ok: false, error: "relay_upstream_failed" });
       }
       const data = await upstream.json();
       return res.status(200).json({ ok: true, provider: "resend", id: data?.id || null });
@@ -135,6 +199,7 @@ export default async function handler(req, res) {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
+        signal: AbortSignal.timeout(12_000),
         body: JSON.stringify({
           access_key: web3formsKey,
           subject,
@@ -146,11 +211,11 @@ export default async function handler(req, res) {
       });
 
       if (!upstream.ok) {
-        return res.status(502).json({ ok: false, error: `web3forms_http_${upstream.status}` });
+        return res.status(502).json({ ok: false, error: "relay_upstream_failed" });
       }
       const data = await upstream.json();
       if (!data?.success) {
-        return res.status(502).json({ ok: false, error: "web3forms_rejected" });
+        return res.status(502).json({ ok: false, error: "relay_rejected" });
       }
       return res.status(200).json({ ok: true, provider: "web3forms" });
     }
@@ -161,7 +226,7 @@ export default async function handler(req, res) {
       error: "feedback_relay_not_configured",
       supportEmail: toEmail
     });
-  } catch (err) {
-    return res.status(500).json({ ok: false, error: err?.message || "feedback_proxy_error" });
+  } catch {
+    return res.status(500).json({ ok: false, error: "feedback_internal_error" });
   }
 }
