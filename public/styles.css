@@ -24,6 +24,11 @@
   box-sizing: border-box;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
@@ -574,8 +579,10 @@ h1, h2, h3 {
 
 .foil-card-back {
   width: 196px;
+  height: auto;
+  display: block;
   border-radius: 22px;
-  transform: translate(-54px, 14px) rotate(-7deg);
+  transform: translate(-28px, 14px) rotate(-7deg);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -583,8 +590,10 @@ h1, h2, h3 {
 .foil-card-front {
   position: relative;
   width: 212px;
+  height: auto;
+  display: block;
   border-radius: 20px;
-  transform: translate(26px, -10px) rotate(5deg);
+  transform: translate(16px, -8px) rotate(5deg);
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75), 0 0 32px rgba(244, 214, 140, 0.18);
   border: 1.5px solid rgba(244, 214, 140, 0.48);
 }
