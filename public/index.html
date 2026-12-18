@@ -3,310 +3,379 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lunapaw — Nightly Pet Tarot, Starlight Rituals &amp; Keepsakes</title>
-  <meta name="description" content="Lunar starlight readings, 57 illustrated bonding cards, and 100% on-device pet photography for cats and dogs on iOS 18+." />
-  <meta name="theme-color" content="#000000" />
-  <meta property="og:title" content="Lunapaw — Nightly Pet Tarot &amp; Starlight Rituals" />
-  <meta property="og:description" content="57 illustrated bonding cards, 22 Major Arcana spreads, and zero cloud photo uploads." />
-  <meta property="og:image" content="./assets/og-cover.png" />
+  <title>Lunapaw — Nightly Pet Rituals, 57 Foil Cards &amp; Tactile Tarot for iOS</title>
+  <meta name="description" content="A local-first nocturnal sanctuary for cat and dog guardians. Light the starlight orb, unseal 57 illustrated bonding cards, and spin the mechanical astrolabe tarot — with zero account wall." />
+  <meta property="og:title" content="Lunapaw — Pet Tarot &amp; Mindful Bond for iOS" />
+  <meta property="og:description" content="Nightly starlight rituals, 57 illustrated foil cards, and tactile safe-dial pet tarot. Local-first privacy; photos never leave your iPhone." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lunapaw-site-eight.vercel.app/" />
+  <meta property="og:image" content="https://lunapaw-site-eight.vercel.app/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#06080f" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./site.js" defer></script>
 </head>
-<body class="lp-home">
-  <div class="film-grain" aria-hidden="true"></div>
+<body>
+  <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <a class="brand" href="#top" aria-label="Lunapaw Home">
-        <img class="brand-icon" src="./assets/app-icon.png" alt="Lunapaw app icon" width="28" height="28" />
-        <span class="brand-name">Lunapaw</span>
+  <div class="shell">
+    <header class="site-header enter-seq" style="--d: 0ms">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="./assets/app-icon.png" alt="Lunapaw titanium eclipse app icon" width="32" height="32" />
+        <span>Lunapaw</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#archive">Archive</a>
-        <a href="#manifesto">Manifesto</a>
+        <a href="#showcase">Features</a>
+        <a href="#rituals">Craft</a>
         <a href="#support">Support</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
       </nav>
-      <a class="nav-cta" href="#archive">Explore the Deck</a>
-    </div>
-  </header>
+    </header>
 
-  <main id="top">
-    <section class="hero" aria-label="Lunapaw Cinema Showcase">
-      <div class="hero-media" aria-hidden="true">
-        <div class="hero-eclipse-glow"></div>
-        <video
-          class="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          aria-hidden="true"
-        >
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-scrim-top"></div>
-        <div class="hero-scrim-bottom"></div>
-      </div>
-
-      <div class="hero-content">
-        <div class="hero-chip">
-          <span class="hero-chip-dot" aria-hidden="true"></span>
-          <span>iOS 18+ · Local-First Pet Sanctuary</span>
-        </div>
-
-        <h1 class="hero-title" aria-label="Nightly rituals for the paws you love.">
-          <span class="hero-line">
-            <span class="hero-word" style="--d:0">Nightly</span>
-            <span class="hero-word" style="--d:1">rituals</span>
-            <span class="hero-word" style="--d:2">for</span>
-          </span>
-          <span class="hero-line">
-            <span class="hero-word" style="--d:3">the</span>
-            <em class="hero-word hero-serif" style="--d:4">paws</em>
-            <span class="hero-word" style="--d:5">you</span>
-            <span class="hero-word" style="--d:6">love.</span>
-          </span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Lunar starlight readings, 57 illustrated keepsake cards, and private on-device pet photography — built for cats and dogs.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn-solid" href="#archive">
-            <span>Explore the Deck</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="btn-glass" href="#support">Support &amp; Privacy</a>
-        </div>
-      </div>
-
-      <div class="hero-telemetry" aria-label="Key Sanctuary Numbers">
-        <div class="telemetry-item">
-          <span class="telemetry-num">57</span>
-          <span class="telemetry-label">Illustrated Bonding Cards</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-num">22</span>
-          <span class="telemetry-label">Major Arcana Pet Spreads</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-num">0</span>
-          <span class="telemetry-label">Cloud Photo Uploads</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="archive" class="wave-section" aria-label="Lunapaw Deck and iPhone Sanctuary Archive">
-      <div class="wave-header">
-        <p class="eyebrow">THE COLLECTIBLE SANCTUARY</p>
-        <h2 class="section-heading">Five illustrated series. <em>Zero recycled tropes.</em></h2>
-      </div>
-
-      <div class="wave-stage" id="waveStage">
-        <div class="wave-ghost" aria-hidden="true">Lunapaw</div>
-
-        <div class="wave-deck" id="waveDeck" role="list">
-          <button type="button" class="wave-card" role="listitem"
-            data-index="0"
-            data-title="Astral Foil Booster"
-            data-meta="Daily Ritual · Tear to Unseal"
-            data-desc="Every evening unlocks a sealed astral foil pack. Rip open the crimson wax crest to reveal a bonding activity illustrated exclusively for cats and dogs.">
-            <img src="./assets/art-foil-pack.webp" alt="Astral Foil Booster Pack artwork" width="480" height="854" loading="eager" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="1"
-            data-title="Mystic Arcana Series"
-            data-meta="10 Illustrated Cards"
-            data-desc="Moonlit altar visions, midnight purr resonance, and celestial omen spreads crafted with engraved gold filigree.">
-            <img src="./assets/art-series-mystic.webp" alt="Mystic Arcana series card art" width="480" height="854" loading="eager" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="2"
-            data-title="Starlight Orb Sanctuary"
-            data-meta="Live Lunar Phase · Cat &amp; Dog"
-            data-desc="Your pet sits inside an astronomical terrarium cut out 100% locally via Apple Vision, paired with tonight's real waxing or waning moon.">
-            <img src="./assets/screen-today.webp" alt="Lunapaw Today screen showing the Starlight Orb" width="480" height="1043" loading="eager" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="3"
-            data-title="Drama &amp; Royalty Series"
-            data-meta="11 Illustrated Cards"
-            data-desc="For companions who treat the living room velvet cushion like a sovereign throne and demand ceremonial tribute at 6 AM.">
-            <img src="./assets/art-series-drama.webp" alt="Drama and Royalty series card art" width="480" height="854" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="4"
-            data-title="Booster Unsealing"
-            data-meta="Tactile Foil Rip &amp; Bloom"
-            data-desc="Watch silver-ink monochrome cards blossom into full warm artwork as you log tonight's shared ritual — or honor Pet Refused (+1%).">
-            <img src="./assets/screen-deck.webp" alt="Lunapaw Booster Unsealing interface" width="480" height="1043" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="5"
-            data-title="Cozy Daily Rituals"
-            data-meta="11 Illustrated Cards"
-            data-desc="Warm sunbeam naps, chin-scratch cadence, slow-blink conversations, and quiet evening decompressions after long workdays.">
-            <img src="./assets/art-series-daily.webp" alt="Cozy Daily Rituals series card art" width="480" height="854" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="6"
-            data-title="Keepsake Card Forge"
-            data-meta="Astral Foil · Vogue · Polaroid"
-            data-desc="Frame your pet's on-device Vision cutout inside Astral Foil, Pet Vogue, Royal Notice, or Night Polaroid editions built to keep or share.">
-            <img src="./assets/screen-keepsake.webp" alt="Keepsake Card Forge screen in Lunapaw" width="480" height="1043" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="7"
-            data-title="CEO &amp; Desk Companion"
-            data-meta="10 Illustrated Cards"
-            data-desc="Dedicated to keyboard warmers, Zoom call supervisors, and stern furry executives auditing your afternoon productivity.">
-            <img src="./assets/art-series-office.webp" alt="CEO and Desk Companion series card art" width="480" height="854" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="8"
-            data-title="22 Major Arcana Oracle"
-            data-meta="Offline or Optional AI"
-            data-desc="Shuffle and draw symbolic three-card reflections for quiet curiosity, running completely offline by default or with optional opt-in AI text.">
-            <img src="./assets/screen-oracle.webp" alt="Lunapaw 22 Major Arcana Oracle reading view" width="480" height="1043" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="9"
-            data-title="Midnight Chaos &amp; Absurd"
-            data-meta="11 Illustrated Cards"
-            data-desc="Celebrating the 3 AM zoomies, stolen socks, cardboard box portals, and inexplicable hallway sprints.">
-            <img src="./assets/art-series-absurd.webp" alt="Midnight Chaos and Absurd series card art" width="480" height="854" loading="lazy" />
-          </button>
-
-          <button type="button" class="wave-card" role="listitem"
-            data-index="10"
-            data-title="Twin-Star Synastry"
-            data-meta="Birthday &amp; Gotcha Day Rhythm"
-            data-desc="Chart your bond from an exact birthday, rescue Gotcha Day anniversary, or estimated age with a gentle 12-week rhythm tracker.">
-            <img src="./assets/screen-bond.webp" alt="Twin-Star Synastry bond chart view" width="480" height="1043" loading="lazy" />
-          </button>
-        </div>
-
-        <div class="wave-readout" aria-live="polite">
-          <div class="wave-readout-left">
-            <span class="wave-counter" id="waveCounter">01 / 11</span>
-            <strong class="wave-card-title" id="waveTitle">Astral Foil Booster</strong>
-            <span class="wave-card-meta" id="waveMeta">Daily Ritual · Tear to Unseal</span>
+    <main>
+      <!-- 1. MotionSites Facet-Inspired 3D Interactive Hero -->
+      <section class="hero-stage" id="hero-stage" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-identity enter-seq" style="--d: 90ms">
+            <img class="hero-app-icon" src="./assets/app-icon.png" alt="Lunapaw App Icon" width="64" height="64" />
+            <div class="hero-meta">
+              <span class="meta-kicker">iOS 18+ · Cat &amp; Dog Sanctuary</span>
+              <span class="meta-sub">No account sign-up · Photos stay on iPhone</span>
+            </div>
           </div>
-          <span class="wave-hint">Hover to sweep · Click any card to inspect</span>
+
+          <h1 id="hero-title" class="enter-seq" style="--d: 180ms">
+            <span class="line-mask"><span>Nightly rituals for</span></span>
+            <span class="line-mask"><span>the paws that keep</span></span>
+            <span class="line-mask"><span>you <em>grounded.</em></span></span>
+          </h1>
+
+          <p class="hero-lead enter-seq" style="--d: 290ms">
+            Lunapaw pairs Western lunar phases, 57 illustrated foil bonding cards, and a tactile safe-dial tarot wheel to turn quiet evenings with your cat or dog into keepsakes worth saving.
+          </p>
+
+          <div class="hero-actions enter-seq" style="--d: 390ms">
+            <a class="btn-gold magnetic-cta" href="#showcase">
+              <span>Explore the Sanctuary</span>
+              <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="btn-link" href="#support">Support &amp; FAQ <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <dl class="hero-metrics enter-seq" style="--d: 480ms" aria-label="Key product facts">
+            <div>
+              <dt data-count="57">57</dt>
+              <dd>Illustrated bonding cards</dd>
+            </div>
+            <div>
+              <dt data-count="22">22</dt>
+              <dd>Major Arcana reflections</dd>
+            </div>
+            <div>
+              <dt data-count="0">0</dt>
+              <dd>Photos sent to cloud</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </section>
 
-    <section id="manifesto" class="manifesto-section" aria-label="Lunapaw Principles">
-      <div class="container-editorial">
-        <p class="eyebrow">OUR PROMISE</p>
-        <p class="manifesto-copy" id="manifestoText">
-          Urgent health checklists and lost-pet guides stay free forever. Every pet photo is cut out on your iPhone and never touches a cloud server. Rescue pets belong with Gotcha Day charts. And every ritual honors Pet Refused (+1%) — because real animals choose their own magic.
-        </p>
+        <div class="hero-visual enter-seq" style="--d: 220ms" aria-label="Lunapaw 3D interactive iPhone stage">
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
+          <div class="hero-aura" aria-hidden="true"></div>
 
-        <div class="pillars-list" aria-label="Architecture Highlights">
-          <div class="pillar-row">
-            <span class="pillar-num">01</span>
-            <h3 class="pillar-title">100% On-Device Apple Vision</h3>
-            <p class="pillar-desc">Foreground pet cutouts run locally on Neural Engine. Zero accounts, zero photo uploads, zero ad SDKs.</p>
-          </div>
-          <div class="pillar-row">
-            <span class="pillar-num">02</span>
-            <h3 class="pillar-title">Gotcha Day &amp; Rescue First</h3>
-            <p class="pillar-desc">Build soul charts from exact birthdays, adoption anniversaries, or estimated ages — equally honored.</p>
-          </div>
-          <div class="pillar-row">
-            <span class="pillar-num">03</span>
-            <h3 class="pillar-title">Fair-Play Emergency Pledge</h3>
-            <p class="pillar-desc">Health observation logs and golden-hour lost-pet action cards are permanently free and unlimited.</p>
+          <div class="phone-stage-3d" id="phone-stage-3d">
+            <figure class="phone-frame phone-back-left" data-depth="-1.15">
+              <img src="./assets/screen-deck.webp" alt="Lunapaw fanned 57-card foil booster deck screen" width="640" height="1391" />
+            </figure>
+
+            <figure class="phone-frame phone-back-right" data-depth="-1.15">
+              <img src="./assets/screen-oracle.webp" alt="Lunapaw tactile safe-dial pet tarot wheel screen" width="640" height="1391" />
+            </figure>
+
+            <figure class="phone-frame phone-front" data-depth="1">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-sheen" aria-hidden="true"></div>
+              <img src="./assets/screen-today.webp" alt="Lunapaw Tonight starlight crystal orb check-in screen" width="640" height="1391" fetchpriority="high" />
+            </figure>
+
+            <div class="float-badge float-badge-top" data-depth="1.45">
+              <span class="badge-dot"></span>
+              <span>7-Night Starlight Chain</span>
+            </div>
+
+            <div class="float-badge float-badge-bottom" data-depth="1.65">
+              <span>Cat &amp; Dog · Gotcha Day Ready</span>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="support" class="support-section" aria-label="Support and Frequently Asked Questions">
-      <div class="container-editorial">
+      <!-- Kinetic Marquee Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>STARLIGHT ORB CHECK-IN</span>
+          <span class="sep">&bull;</span>
+          <span>57 ILLUSTRATED FOIL CARDS</span>
+          <span class="sep">&bull;</span>
+          <span>SAFE-DIAL BRASS TAROT</span>
+          <span class="sep">&bull;</span>
+          <span>PET REFUSED (+1%) HONORED</span>
+          <span class="sep">&bull;</span>
+          <span>100% ON-DEVICE APPLE VISION</span>
+          <span class="sep">&bull;</span>
+          <span>STARLIGHT ORB CHECK-IN</span>
+          <span class="sep">&bull;</span>
+          <span>57 ILLUSTRATED FOIL CARDS</span>
+          <span class="sep">&bull;</span>
+          <span>SAFE-DIAL BRASS TAROT</span>
+          <span class="sep">&bull;</span>
+          <span>PET REFUSED (+1%) HONORED</span>
+          <span class="sep">&bull;</span>
+          <span>100% ON-DEVICE APPLE VISION</span>
+        </div>
+      </div>
+
+      <!-- 2. Interactive 5-Chapter Product Showcase -->
+      <section id="showcase" class="showcase-section reveal-up" aria-labelledby="showcase-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step Inside Lunapaw</p>
+          <h2 id="showcase-heading">Five quiet rituals crafted for <em>real iPhone hands.</em></h2>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="showcase-stage">
+            <div class="showcase-glow" aria-hidden="true"></div>
+            <figure class="phone-frame phone-showcase tilt-surface">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-sheen" aria-hidden="true"></div>
+              <img
+                id="showcase-img"
+                src="./assets/screen-today.webp"
+                alt="Lunapaw Nightly Starlight Orb screen"
+                width="640"
+                height="1391"
+              />
+            </figure>
+          </div>
+
+          <div class="showcase-controls">
+            <div class="chapter-list" role="tablist" aria-label="App feature chapters">
+              <button
+                type="button"
+                class="chapter-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-src="./assets/screen-today.webp"
+                data-alt="Lunapaw Nightly Starlight Orb check-in screen"
+                data-kicker="01 · Nightly Starlight Orb"
+                data-title="Light tonight's orb in five seconds."
+                data-body="Tap or hold the terrarium orb to log mood, appetite, and sleep. Every quiet evening extends your 7-night starlight streak and adapts to whether your companion is a cat or a dog."
+                data-tag1="Cat &amp; Dog Terrariums"
+                data-tag2="7-Night Bond Chain"
+              >
+                <span class="chapter-num">01</span>
+                <span class="chapter-label">Nightly Starlight Orb</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="chapter-btn"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/screen-deck.webp"
+                data-alt="Lunapaw 57-card illustrated foil booster packs screen"
+                data-kicker="02 · 57-Card Foil Booster Packs"
+                data-title="Unseal illustrated wax-seal packs."
+                data-body="Tear open daily foil packs across five curated series — Mystic, Drama, Daily, Office, and Absurd. Watch silver-ink sketches bloom into full color as you complete gentle prompts together."
+                data-tag1="5 Illustrated Series"
+                data-tag2="Pet Refused (+1%) Honored"
+              >
+                <span class="chapter-num">02</span>
+                <span class="chapter-label">Foil Booster Packs</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="chapter-btn"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/screen-keepsake.webp"
+                data-alt="Lunapaw keepsake poster studio with four collectible layouts"
+                data-kicker="03 · Keepsake Poster Forger"
+                data-title="Forge four collectible poster styles."
+                data-body="Turn a favorite pet photo and ritual memory into high-resolution keepsakes — Astral Foil, Pet Vogue, Royal Notice, or Night Polaroid — rendered 100% locally on your iPhone."
+                data-tag1="Apple Vision Cutout"
+                data-tag2="4 Export Styles"
+              >
+                <span class="chapter-num">03</span>
+                <span class="chapter-label">Keepsake Posters</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="chapter-btn"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/screen-oracle.webp"
+                data-alt="Lunapaw mechanical brass safe-dial pet tarot wheel"
+                data-kicker="04 · Mechanical Safe-Dial Tarot"
+                data-title="Feel every click of the brass astrolabe."
+                data-body="Spin the machined astrolabe dial with custom safe-lock clicks and haptics to pull 3-card spreads across 22 Major Arcana, plus gentle first-person notes from your pet."
+                data-tag1="Tactile Safe-Dial Audio"
+                data-tag2="22 Major Arcana"
+              >
+                <span class="chapter-num">04</span>
+                <span class="chapter-label">Safe-Dial Pet Tarot</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="chapter-btn"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/screen-bond.webp"
+                data-alt="Lunapaw twin-star synastry chart and 12-week rhythm"
+                data-kicker="05 · Twin-Star Soul Synastry"
+                data-title="Birthday, Gotcha Day, or estimated age."
+                data-body="Rescues and adopted companions are first-class citizens. Build your dual-star elemental chart from any known date or estimate and follow your 12-week companionship rhythm."
+                data-tag1="Gotcha Day First-Class"
+                data-tag2="12-Week Rhythm"
+              >
+                <span class="chapter-num">05</span>
+                <span class="chapter-label">Twin-Star Synastry</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <article class="chapter-detail glass-slab" aria-live="polite">
+              <p id="detail-kicker" class="detail-kicker">01 · Nightly Starlight Orb</p>
+              <h3 id="detail-title">Light tonight's orb in five seconds.</h3>
+              <p id="detail-body">
+                Tap or hold the terrarium orb to log mood, appetite, and sleep. Every quiet evening extends your 7-night starlight streak and adapts to whether your companion is a cat or a dog.
+              </p>
+              <div class="detail-tags">
+                <span id="detail-tag1" class="tag-chip">Cat &amp; Dog Terrariums</span>
+                <span id="detail-tag2" class="tag-chip">7-Night Bond Chain</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Expressive Zig-Zag Craft Spotlights -->
+      <section id="rituals" class="craft-section" aria-label="Signature craft details">
+        <div class="craft-row reveal-up">
+          <div class="craft-art orb-pair">
+            <figure class="orb-medallion orb-cat tilt-surface">
+              <img src="./assets/art-orb-cat.webp" alt="Cat sleeping inside glowing nocturnal starlight orb" width="520" height="520" loading="lazy" />
+              <figcaption>Cat Sanctuary</figcaption>
+            </figure>
+            <figure class="orb-medallion orb-dog tilt-surface">
+              <img src="./assets/art-orb-dog.webp" alt="Dog sleeping inside glowing nocturnal starlight orb" width="520" height="520" loading="lazy" />
+              <figcaption>Dog Sanctuary</figcaption>
+            </figure>
+          </div>
+          <div class="craft-copy">
+            <p class="eyebrow">Species-Aware &amp; Rescue Friendly</p>
+            <h2>Tailored for both cats and dogs — rescues included.</h2>
+            <p>
+              Switch between your pets anytime with dedicated starlight terrariums, species-matched prompts, and first-class support for adoption <strong>Gotcha Days</strong> or estimated ages when exact birthdays aren't known.
+            </p>
+          </div>
+        </div>
+
+        <div class="craft-row craft-row-reverse reveal-up">
+          <div class="craft-art foil-cluster">
+            <img class="foil-card-back tilt-surface" src="./assets/screen-grimoire.webp" alt="Lunapaw illustrated grimoire binder" width="640" height="1391" loading="lazy" />
+            <img class="foil-card-front tilt-surface" src="./assets/art-foil-pack.webp" alt="Lunapaw gold and wax-seal foil booster pack" width="520" height="924" loading="lazy" />
+          </div>
+          <div class="craft-copy">
+            <p class="eyebrow">Boundaries Over Streaks</p>
+            <h2>Every card honors "Pet Refused (+1%)".</h2>
+            <p>
+              Real animals aren't always in the mood to play. If your cat walks away or your dog prefers a nap, logging <strong>Pet Refused</strong> still awards bond credit — celebrating patience and respect over forced compliance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Fair-Play & On-Device Privacy Architectural Banner -->
+      <section class="pledge-banner glass-slab tilt-surface reveal-up" aria-labelledby="pledge-heading">
+        <div class="pledge-icon-col">
+          <img src="./assets/art-tarot-cat.webp" alt="Lunapaw crescent moon guardian cat" width="520" height="520" loading="lazy" />
+        </div>
+        <div class="pledge-content">
+          <p class="eyebrow">Fair-Play Companion Pledge</p>
+          <h2 id="pledge-heading">Never monetizing pet emergencies. Never uploading your photos.</h2>
+          <div class="pledge-points">
+            <div>
+              <h3>Urgent guides stay free forever</h3>
+              <p>Health observation checklists and Lost Pet golden-hour search guides are permanently free and unlimited for every guardian. Symbolic reflections never replace licensed veterinary care.</p>
+            </div>
+            <div>
+              <h3>100% on-device Apple Vision</h3>
+              <p>Portrait cutouts, pet profiles, bond logs, and keepsake cards live exclusively on your iPhone. Toggle AI readings off anytime for a complete offline experience, or export/erase your data in one tap.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Clean Side-by-Side Support & FAQ -->
+      <section id="support" class="support-section reveal-up" aria-labelledby="support-heading">
         <div class="support-header">
           <div>
-            <p class="eyebrow">APP SUPPORT &amp; TRUST</p>
-            <h2 class="section-heading">Built quietly. <em>Answered plainly.</em></h2>
+            <p class="eyebrow">App Support &amp; Help</p>
+            <h2 id="support-heading">Questions &amp; direct creator support.</h2>
           </div>
-          <a class="btn-solid" href="mailto:chenka1020@163.com?subject=Lunapaw%20App%20Support">
+          <a class="btn-gold magnetic-cta" href="mailto:chenka1020@163.com?subject=Lunapaw%20Support">
             <span>Email Support</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
           </a>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Are my pet photos uploaded to the cloud or sent to AI?</summary>
-            <p>Never. When you pick a photo for your Starlight Orb or Keepsake Card, foreground cutouts are processed 100% on-device via Apple's Vision framework and stored solely inside Lunapaw's local sandbox on your iPhone.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How do I cancel a Lunapaw Plus subscription or request a refund?</summary>
-            <p>All purchases and trials are managed securely through Apple StoreKit. Open iPhone <strong>Settings &rarr; Apple Account &rarr; Subscriptions &rarr; Lunapaw</strong> to manage or cancel at any time, or visit <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> for Apple-processed refunds.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Does Lunapaw work offline without AI enabled?</summary>
-            <p>Yes. Lunapaw's built-in astronomical engine, 57 illustrated bonding cards, keepsake forge, and 22 Major Arcana tarot spreads run completely offline with zero network dependency. Optional personalized AI phrasing is strictly opt-in.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Is Lunapaw veterinary medical advice?</summary>
-            <p>No. Symbolic readings, moon phases, and bonding cards are entertainment and mindfulness rituals. Even our free Emergency Checklists and Lost-Pet Guides are purely organizational aids and never replace a licensed veterinarian.</p>
-          </details>
-        </div>
+        <div class="faq-grid">
+          <article class="faq-card glass-slab">
+            <h3>How do I restore Lunapaw Plus on a new iPhone?</h3>
+            <p>Open Lunapaw and visit <strong>Profile &rarr; Settings &amp; Privacy &rarr; Restore App Store Purchases</strong>, or tap <strong>Restore Purchases</strong> on the Lunapaw Plus sheet while signed into the same Apple Account.</p>
+          </article>
 
-        <footer class="site-footer">
-          <span>&copy; 2026 Lunapaw &middot; Independent iOS App by Kai Chen</span>
-          <span class="footer-links">
-            <a href="mailto:chenka1020@163.com">chenka1020@163.com</a>
-            <a href="./privacy.html">Privacy Policy</a>
-            <a href="./terms.html">Terms of Use (EULA)</a>
-          </span>
-        </footer>
-      </div>
-    </section>
-  </main>
+          <article class="faq-card glass-slab">
+            <h3>How do I manage or cancel my subscription?</h3>
+            <p>Subscriptions are billed and managed directly by Apple. Open iPhone <strong>Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; Lunapaw</strong> to change plans or disable auto-renewal at least 24 hours before renewal.</p>
+          </article>
 
-  <div class="card-modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="card-modal-backdrop" id="modalBackdrop"></div>
-    <div class="card-modal-dialog">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close card preview">&times;</button>
-      <div class="card-modal-body">
-        <div class="card-modal-media">
-          <img id="modalImage" src="./assets/art-foil-pack.webp" alt="" />
+          <article class="faq-card glass-slab">
+            <h3>Can I use Lunapaw 100% offline without AI?</h3>
+            <p>Yes. Every daily ritual, orb check-in, 57-card deck, synastry chart, and 22-card tarot spread works offline. You can disable <strong>Personalized AI Readings</strong> anytime in Settings &amp; Privacy.</p>
+          </article>
+
+          <article class="faq-card glass-slab">
+            <h3>How do I back up, erase data, or send feedback?</h3>
+            <p>Export a portable JSON archive or wipe all local data anytime in <strong>Settings &amp; Privacy</strong>. To share ideas or bug reports, tap <strong>Profile &rarr; Send Feedback</strong> in-app or email <a href="mailto:chenka1020@163.com">chenka1020@163.com</a>.</p>
+          </article>
         </div>
-        <div class="card-modal-copy">
-          <span class="modal-counter" id="modalCounter">01 / 11</span>
-          <h3 class="modal-title" id="modalTitle">Astral Foil Booster</h3>
-          <p class="modal-meta" id="modalMeta">Daily Ritual · Tear to Unseal</p>
-          <p class="modal-desc" id="modalDesc"></p>
-          <div class="modal-nav">
-            <button type="button" class="btn-glass" id="modalPrev">&larr; Previous</button>
-            <button type="button" class="btn-solid" id="modalNext">Next &rarr;</button>
-          </div>
-        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img class="brand-icon" src="./assets/app-icon.png" alt="" width="24" height="24" />
+        <span>&copy; 2026 Lunapaw Studio · Mindful companionship, not veterinary advice.</span>
       </div>
-    </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use (EULA)</a>
+        <a href="mailto:chenka1020@163.com">chenka1020@163.com</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
