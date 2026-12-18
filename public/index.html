@@ -11,17 +11,19 @@
   <meta property="og:url" content="https://lunapaw-site-eight.vercel.app/" />
   <meta property="og:image" content="https://lunapaw-site-eight.vercel.app/assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#06080f" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./site.js" defer></script>
 </head>
 <body>
-  <div class="ambient-layer" aria-hidden="true"></div>
+  <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <div class="shell">
-    <header class="site-header">
+    <header class="site-header enter-seq" style="--d: 0ms">
       <a class="brand" href="./">
         <img class="brand-icon" src="./assets/app-icon.png" alt="Lunapaw titanium eclipse app icon" width="32" height="32" />
         <span>Lunapaw</span>
@@ -36,80 +38,126 @@
     </header>
 
     <main>
-      <!-- 1. Asymmetric Flagship Hero -->
-      <section class="hero-stage" aria-labelledby="hero-title">
+      <!-- 1. MotionSites Facet-Inspired 3D Interactive Hero -->
+      <section class="hero-stage" id="hero-stage" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="hero-identity">
-            <img class="hero-app-icon" src="./assets/app-icon.png" alt="Lunapaw App Icon" width="68" height="68" />
+          <div class="hero-identity enter-seq" style="--d: 90ms">
+            <img class="hero-app-icon" src="./assets/app-icon.png" alt="Lunapaw App Icon" width="64" height="64" />
             <div class="hero-meta">
               <span class="meta-kicker">iOS 18+ · Cat &amp; Dog Sanctuary</span>
               <span class="meta-sub">No account sign-up · Photos stay on iPhone</span>
             </div>
           </div>
 
-          <h1 id="hero-title">Nightly rituals for the paws that keep you grounded.</h1>
+          <h1 id="hero-title" class="enter-seq" style="--d: 180ms">
+            <span class="line-mask"><span>Nightly rituals for</span></span>
+            <span class="line-mask"><span>the paws that keep</span></span>
+            <span class="line-mask"><span>you <em>grounded.</em></span></span>
+          </h1>
 
-          <p class="hero-lead">
+          <p class="hero-lead enter-seq" style="--d: 290ms">
             Lunapaw pairs Western lunar phases, 57 illustrated foil bonding cards, and a tactile safe-dial tarot wheel to turn quiet evenings with your cat or dog into keepsakes worth saving.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn-gold" href="#showcase">Explore the Sanctuary</a>
+          <div class="hero-actions enter-seq" style="--d: 390ms">
+            <a class="btn-gold magnetic-cta" href="#showcase">
+              <span>Explore the Sanctuary</span>
+              <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+            </a>
             <a class="btn-link" href="#support">Support &amp; FAQ <span aria-hidden="true">&rarr;</span></a>
           </div>
 
-          <dl class="hero-metrics" aria-label="Key product facts">
+          <dl class="hero-metrics enter-seq" style="--d: 480ms" aria-label="Key product facts">
             <div>
-              <dt>57</dt>
+              <dt data-count="57">57</dt>
               <dd>Illustrated bonding cards</dd>
             </div>
             <div>
-              <dt>22</dt>
+              <dt data-count="22">22</dt>
               <dd>Major Arcana reflections</dd>
             </div>
             <div>
-              <dt>0</dt>
+              <dt data-count="0">0</dt>
               <dd>Photos sent to cloud</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero-visual" aria-label="Lunapaw iPhone interface showcase">
+        <div class="hero-visual enter-seq" style="--d: 220ms" aria-label="Lunapaw 3D interactive iPhone stage">
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
           <div class="hero-aura" aria-hidden="true"></div>
 
-          <figure class="phone-frame phone-back-left">
-            <img src="./assets/screen-deck.webp" alt="Lunapaw fanned 57-card foil booster deck screen" width="640" height="1390" />
-          </figure>
+          <div class="phone-stage-3d" id="phone-stage-3d">
+            <figure class="phone-frame phone-back-left" data-depth="-1.15">
+              <img src="./assets/screen-deck.webp" alt="Lunapaw fanned 57-card foil booster deck screen" width="640" height="1391" />
+            </figure>
 
-          <figure class="phone-frame phone-back-right">
-            <img src="./assets/screen-oracle.webp" alt="Lunapaw tactile safe-dial pet tarot wheel screen" width="640" height="1390" />
-          </figure>
+            <figure class="phone-frame phone-back-right" data-depth="-1.15">
+              <img src="./assets/screen-oracle.webp" alt="Lunapaw tactile safe-dial pet tarot wheel screen" width="640" height="1391" />
+            </figure>
 
-          <figure class="phone-frame phone-front">
-            <div class="phone-island" aria-hidden="true"></div>
-            <img src="./assets/screen-today.webp" alt="Lunapaw Tonight starlight crystal orb check-in screen" width="640" height="1390" fetchpriority="high" />
-          </figure>
+            <figure class="phone-frame phone-front" data-depth="1">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-sheen" aria-hidden="true"></div>
+              <img src="./assets/screen-today.webp" alt="Lunapaw Tonight starlight crystal orb check-in screen" width="640" height="1391" fetchpriority="high" />
+            </figure>
+
+            <div class="float-badge float-badge-top" data-depth="1.45">
+              <span class="badge-dot"></span>
+              <span>7-Night Starlight Chain</span>
+            </div>
+
+            <div class="float-badge float-badge-bottom" data-depth="1.65">
+              <span>Cat &amp; Dog · Gotcha Day Ready</span>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- Kinetic Marquee Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>STARLIGHT ORB CHECK-IN</span>
+          <span class="sep">&bull;</span>
+          <span>57 ILLUSTRATED FOIL CARDS</span>
+          <span class="sep">&bull;</span>
+          <span>SAFE-DIAL BRASS TAROT</span>
+          <span class="sep">&bull;</span>
+          <span>PET REFUSED (+1%) HONORED</span>
+          <span class="sep">&bull;</span>
+          <span>100% ON-DEVICE APPLE VISION</span>
+          <span class="sep">&bull;</span>
+          <span>STARLIGHT ORB CHECK-IN</span>
+          <span class="sep">&bull;</span>
+          <span>57 ILLUSTRATED FOIL CARDS</span>
+          <span class="sep">&bull;</span>
+          <span>SAFE-DIAL BRASS TAROT</span>
+          <span class="sep">&bull;</span>
+          <span>PET REFUSED (+1%) HONORED</span>
+          <span class="sep">&bull;</span>
+          <span>100% ON-DEVICE APPLE VISION</span>
+        </div>
+      </div>
+
       <!-- 2. Interactive 5-Chapter Product Showcase -->
-      <section id="showcase" class="showcase-section" aria-labelledby="showcase-heading">
+      <section id="showcase" class="showcase-section reveal-up" aria-labelledby="showcase-heading">
         <div class="section-head">
           <p class="eyebrow">Step Inside Lunapaw</p>
-          <h2 id="showcase-heading">Five quiet rituals crafted for real iPhone hands.</h2>
+          <h2 id="showcase-heading">Five quiet rituals crafted for <em>real iPhone hands.</em></h2>
         </div>
 
         <div class="showcase-grid">
           <div class="showcase-stage">
             <div class="showcase-glow" aria-hidden="true"></div>
-            <figure class="phone-frame phone-showcase">
+            <figure class="phone-frame phone-showcase tilt-surface">
               <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-sheen" aria-hidden="true"></div>
               <img
                 id="showcase-img"
                 src="./assets/screen-today.webp"
                 alt="Lunapaw Nightly Starlight Orb screen"
                 width="640"
-                height="1390"
+                height="1391"
               />
             </figure>
           </div>
@@ -131,6 +179,7 @@
               >
                 <span class="chapter-num">01</span>
                 <span class="chapter-label">Nightly Starlight Orb</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
               </button>
 
               <button
@@ -148,6 +197,7 @@
               >
                 <span class="chapter-num">02</span>
                 <span class="chapter-label">Foil Booster Packs</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
               </button>
 
               <button
@@ -165,6 +215,7 @@
               >
                 <span class="chapter-num">03</span>
                 <span class="chapter-label">Keepsake Posters</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
               </button>
 
               <button
@@ -182,6 +233,7 @@
               >
                 <span class="chapter-num">04</span>
                 <span class="chapter-label">Safe-Dial Pet Tarot</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
               </button>
 
               <button
@@ -199,10 +251,11 @@
               >
                 <span class="chapter-num">05</span>
                 <span class="chapter-label">Twin-Star Synastry</span>
+                <span class="chapter-progress" aria-hidden="true"></span>
               </button>
             </div>
 
-            <article class="chapter-detail" aria-live="polite">
+            <article class="chapter-detail glass-slab" aria-live="polite">
               <p id="detail-kicker" class="detail-kicker">01 · Nightly Starlight Orb</p>
               <h3 id="detail-title">Light tonight's orb in five seconds.</h3>
               <p id="detail-body">
@@ -219,13 +272,13 @@
 
       <!-- 3. Expressive Zig-Zag Craft Spotlights -->
       <section id="rituals" class="craft-section" aria-label="Signature craft details">
-        <div class="craft-row">
+        <div class="craft-row reveal-up">
           <div class="craft-art orb-pair">
-            <figure class="orb-medallion orb-cat">
+            <figure class="orb-medallion orb-cat tilt-surface">
               <img src="./assets/art-orb-cat.webp" alt="Cat sleeping inside glowing nocturnal starlight orb" width="520" height="520" loading="lazy" />
               <figcaption>Cat Sanctuary</figcaption>
             </figure>
-            <figure class="orb-medallion orb-dog">
+            <figure class="orb-medallion orb-dog tilt-surface">
               <img src="./assets/art-orb-dog.webp" alt="Dog sleeping inside glowing nocturnal starlight orb" width="520" height="520" loading="lazy" />
               <figcaption>Dog Sanctuary</figcaption>
             </figure>
@@ -239,10 +292,10 @@
           </div>
         </div>
 
-        <div class="craft-row craft-row-reverse">
+        <div class="craft-row craft-row-reverse reveal-up">
           <div class="craft-art foil-cluster">
-            <img class="foil-card-back" src="./assets/screen-grimoire.webp" alt="Lunapaw illustrated grimoire binder" width="640" height="1391" loading="lazy" />
-            <img class="foil-card-front" src="./assets/art-foil-pack.webp" alt="Lunapaw gold and wax-seal foil booster pack" width="520" height="924" loading="lazy" />
+            <img class="foil-card-back tilt-surface" src="./assets/screen-grimoire.webp" alt="Lunapaw illustrated grimoire binder" width="640" height="1391" loading="lazy" />
+            <img class="foil-card-front tilt-surface" src="./assets/art-foil-pack.webp" alt="Lunapaw gold and wax-seal foil booster pack" width="520" height="924" loading="lazy" />
           </div>
           <div class="craft-copy">
             <p class="eyebrow">Boundaries Over Streaks</p>
@@ -255,9 +308,9 @@
       </section>
 
       <!-- 4. Fair-Play & On-Device Privacy Architectural Banner -->
-      <section class="pledge-banner" aria-labelledby="pledge-heading">
+      <section class="pledge-banner glass-slab tilt-surface reveal-up" aria-labelledby="pledge-heading">
         <div class="pledge-icon-col">
-          <img src="./assets/art-tarot-cat.webp" alt="Lunapaw crescent moon guardian cat" width="240" height="240" loading="lazy" />
+          <img src="./assets/art-tarot-cat.webp" alt="Lunapaw crescent moon guardian cat" width="520" height="520" loading="lazy" />
         </div>
         <div class="pledge-content">
           <p class="eyebrow">Fair-Play Companion Pledge</p>
@@ -276,32 +329,35 @@
       </section>
 
       <!-- 5. Clean Side-by-Side Support & FAQ -->
-      <section id="support" class="support-section" aria-labelledby="support-heading">
+      <section id="support" class="support-section reveal-up" aria-labelledby="support-heading">
         <div class="support-header">
           <div>
             <p class="eyebrow">App Support &amp; Help</p>
             <h2 id="support-heading">Questions &amp; direct creator support.</h2>
           </div>
-          <a class="btn-gold" href="mailto:chenka1020@163.com?subject=Lunapaw%20Support">Email Support</a>
+          <a class="btn-gold magnetic-cta" href="mailto:chenka1020@163.com?subject=Lunapaw%20Support">
+            <span>Email Support</span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+          </a>
         </div>
 
         <div class="faq-grid">
-          <article class="faq-card">
+          <article class="faq-card glass-slab">
             <h3>How do I restore Lunapaw Plus on a new iPhone?</h3>
             <p>Open Lunapaw and visit <strong>Profile &rarr; Settings &amp; Privacy &rarr; Restore App Store Purchases</strong>, or tap <strong>Restore Purchases</strong> on the Lunapaw Plus sheet while signed into the same Apple Account.</p>
           </article>
 
-          <article class="faq-card">
+          <article class="faq-card glass-slab">
             <h3>How do I manage or cancel my subscription?</h3>
             <p>Subscriptions are billed and managed directly by Apple. Open iPhone <strong>Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; Lunapaw</strong> to change plans or disable auto-renewal at least 24 hours before renewal.</p>
           </article>
 
-          <article class="faq-card">
+          <article class="faq-card glass-slab">
             <h3>Can I use Lunapaw 100% offline without AI?</h3>
             <p>Yes. Every daily ritual, orb check-in, 57-card deck, synastry chart, and 22-card tarot spread works offline. You can disable <strong>Personalized AI Readings</strong> anytime in Settings &amp; Privacy.</p>
           </article>
 
-          <article class="faq-card">
+          <article class="faq-card glass-slab">
             <h3>How do I back up, erase data, or send feedback?</h3>
             <p>Export a portable JSON archive or wipe all local data anytime in <strong>Settings &amp; Privacy</strong>. To share ideas or bug reports, tap <strong>Profile &rarr; Send Feedback</strong> in-app or email <a href="mailto:chenka1020@163.com">chenka1020@163.com</a>.</p>
           </article>
