@@ -1,193 +1,322 @@
 (() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  'use strict';
 
-  // 1. Living Starfield Canvas (Nocturnal atmosphere)
-  const canvas = document.getElementById("starfield");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const stars = Array.from({ length: 78 }, (_, idx) => ({
-      x: ((Math.sin(idx * 12.9898 + 1.7) * 43758.5453) % 1 + 1) % 1,
-      y: ((Math.sin(idx * 78.233 + 3.1) * 24634.6345) % 1 + 1) % 1,
-      r: 0.7 + ((idx * 7) % 12) / 10,
-      speed: 0.55 + ((idx * 5) % 11) * 0.13,
-      phase: idx * 0.7,
-      tint: idx % 8 === 0 ? "244,214,140" : idx % 9 === 0 ? "98,204,169" : "244,239,227"
+  // 1. Cinema Hero Video Readiness
+  const video = document.querySelector('.hero-video');
+  if (video) {
+    const showVideo = () => video.classList.add('is-ready');
+    if (video.readyState >= 2) {
+      showVideo();
+    } else {
+      video.addEventListener('loadeddata', showVideo, { once: true });
+      video.addEventListener('canplay', showVideo, { once: true });
+    }
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        /* Fallback warm eclipse radial glow remains visible if autoplay is restricted */
+      });
+    }
+  }
+
+  // 2. Interactive 3D Spring-Physics Card Wave
+  const stage = document.getElementById('waveStage');
+  const deck = document.getElementById('waveDeck');
+  const cards = deck ? Array.from(deck.querySelectorAll('.wave-card')) : [];
+  const counterEl = document.getElementById('waveCounter');
+  const titleEl = document.getElementById('waveTitle');
+  const metaEl = document.getElementById('waveMeta');
+
+  let activeIndex = 0;
+
+  const updateReadout = (idx) => {
+    const card = cards[idx];
+    if (!card) return;
+    activeIndex = idx;
+    if (counterEl) {
+      counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    }
+    if (titleEl) titleEl.textContent = card.dataset.title || '';
+    if (metaEl) metaEl.textContent = card.dataset.meta || '';
+  };
+
+  if (cards.length > 0) {
+    updateReadout(0);
+
+    const springState = cards.map((_, i) => ({
+      y: 0,
+      vy: 0,
+      rot: -22,
+      vrot: 0,
+      scale: 1,
+      vscale: 0,
+      targetY: i === 0 ? -12 : 0,
+      targetRot: -22,
+      targetScale: 1,
+      z: i + 1,
     }));
 
-    function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+    let rafId = null;
+    let pointerActive = false;
+    let pointerX = 0;
 
-    function drawStars(ts) {
-      const t = (ts || 0) * 0.001;
-      ctx.clearRect(0, 0, width, height);
-      for (const s of stars) {
-        const wave = reducedMotion ? 0.55 : 0.45 + 0.55 * Math.sin(t * s.speed + s.phase);
-        const alpha = 0.14 + 0.62 * wave;
-        ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
-        ctx.fill();
+    const isDesktop = () => window.innerWidth >= 900 && !prefersReducedMotion;
+
+    const setTargetsFromPointer = () => {
+      if (!isDesktop()) return;
+      let bestIdx = 0;
+      let bestWeight = -1;
+
+      cards.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        const dist = Math.abs(pointerX - center);
+        const weight = pointerActive ? Math.exp(-(dist * dist) / (2 * 165 * 165)) : 0;
+
+        if (weight > bestWeight) {
+          bestWeight = weight;
+          bestIdx = i;
+        }
+
+        springState[i].targetY = -66 * weight;
+        springState[i].targetRot = -22 + 18 * weight;
+        springState[i].targetScale = 1 + 0.14 * weight;
+        springState[i].z = pointerActive ? Math.round(weight * 500) + i + 1 : i + 1;
+      });
+
+      if (pointerActive && bestWeight > 0.08) {
+        updateReadout(bestIdx);
       }
-      if (!reducedMotion) {
-        requestAnimationFrame(drawStars);
+    };
+
+    const stepSpring = () => {
+      if (!isDesktop()) {
+        cards.forEach((c) => {
+          c.style.transform = '';
+          c.style.zIndex = '';
+        });
+        rafId = null;
+        return;
       }
-    }
 
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    if (reducedMotion) {
-      drawStars(0);
-    } else {
-      requestAnimationFrame(drawStars);
-    }
-  }
+      const k = 210;
+      const c = 22;
+      const dt = 1 / 120;
+      let moving = false;
 
-  // 2. Facet-Inspired 3D Cursor Tilt & Cursor Glow
-  const phoneStage = document.getElementById("phone-stage-3d");
-  const rootStyle = document.documentElement.style;
-  if (!reducedMotion && finePointer) {
-    let targetX = 0;
-    let targetY = 0;
-    let curX = 0;
-    let curY = 0;
+      for (let step = 0; step < 2; step++) {
+        for (let i = 0; i < springState.length; i++) {
+          const s = springState[i];
 
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        rootStyle.setProperty("--mx", `${e.clientX}px`);
-        rootStyle.setProperty("--my", `${e.clientY}px`);
-        rootStyle.setProperty("--glow-opacity", "1");
+          const ay = k * (s.targetY - s.y) - c * s.vy;
+          s.vy += ay * dt;
+          s.y += s.vy * dt;
 
-        const nx = (e.clientX / window.innerWidth) * 2 - 1;
-        const ny = (e.clientY / window.innerHeight) * 2 - 1;
-        targetX = Math.max(-1, Math.min(1, nx));
-        targetY = Math.max(-1, Math.min(1, ny));
-      },
-      { passive: true }
-    );
+          const arot = k * (s.targetRot - s.rot) - c * s.vrot;
+          s.vrot += arot * dt;
+          s.rot += s.vrot * dt;
 
-    window.addEventListener("pointerleave", () => {
-      targetX = 0;
-      targetY = 0;
-      rootStyle.setProperty("--glow-opacity", "0");
-    });
+          const ascale = k * (s.targetScale - s.scale) - c * s.vscale;
+          s.vscale += ascale * dt;
+          s.scale += s.vscale * dt;
 
-    function tickTilt() {
-      curX += (targetX - curX) * 0.085;
-      curY += (targetY - curY) * 0.085;
-
-      if (phoneStage) {
-        phoneStage.style.setProperty("--ry", `${(curX * 8).toFixed(2)}deg`);
-        phoneStage.style.setProperty("--rx", `${(-curY * 6).toFixed(2)}deg`);
-        phoneStage.style.setProperty("--px", `${(curX * 14).toFixed(2)}px`);
-        phoneStage.style.setProperty("--py", `${(curY * 10).toFixed(2)}px`);
-      }
-      requestAnimationFrame(tickTilt);
-    }
-    requestAnimationFrame(tickTilt);
-  }
-
-  // 3. Scroll-Triggered Staggered Reveals (Fail-Safe)
-  const revealEls = Array.from(document.querySelectorAll(".reveal-up"));
-  if (revealEls.length && "IntersectionObserver" in window && !reducedMotion) {
-    document.documentElement.classList.add("js-reveal");
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-inview");
-            obs.unobserve(entry.target);
+          if (
+            Math.abs(s.targetY - s.y) > 0.08 ||
+            Math.abs(s.vy) > 0.08 ||
+            Math.abs(s.targetRot - s.rot) > 0.05 ||
+            Math.abs(s.targetScale - s.scale) > 0.002
+          ) {
+            moving = true;
           }
         }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealEls.forEach((el) => obs.observe(el));
-  }
-
-  // 4. Count-Up Hero Metrics
-  const countEls = Array.from(document.querySelectorAll("[data-count]"));
-  if (!reducedMotion && countEls.length) {
-    countEls.forEach((el) => {
-      const target = Number(el.getAttribute("data-count") || "0");
-      if (target <= 0) return;
-      const start = performance.now();
-      const dur = 950;
-      function step(now) {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (p < 1) requestAnimationFrame(step);
       }
-      requestAnimationFrame(step);
-    });
-  }
 
-  // 5. Interactive 5-Chapter Showcase (with auto-cycle + user pause)
-  const buttons = Array.from(document.querySelectorAll(".chapter-btn"));
-  const img = document.getElementById("showcase-img");
-  const kicker = document.getElementById("detail-kicker");
-  const title = document.getElementById("detail-title");
-  const body = document.getElementById("detail-body");
-  const tag1 = document.getElementById("detail-tag1");
-  const tag2 = document.getElementById("detail-tag2");
-
-  if (buttons.length && img) {
-    let activeIdx = 0;
-    let timerId = null;
-
-    function activate(btn, idx) {
-      activeIdx = idx;
-      buttons.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
+      cards.forEach((card, i) => {
+        const s = springState[i];
+        card.style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) rotateY(${s.rot.toFixed(2)}deg) scale(${s.scale.toFixed(4)})`;
+        card.style.zIndex = String(s.z);
       });
 
-      const nextSrc = btn.dataset.src;
-      if (nextSrc && img.getAttribute("src") !== nextSrc) {
-        img.classList.add("is-switching");
-        window.setTimeout(() => {
-          img.setAttribute("src", nextSrc);
-          img.setAttribute("alt", btn.dataset.alt || "Lunapaw screen preview");
-          img.classList.remove("is-switching");
-        }, 140);
+      if (moving) {
+        rafId = requestAnimationFrame(stepSpring);
+      } else {
+        rafId = null;
       }
+    };
 
-      if (kicker) kicker.textContent = btn.dataset.kicker || "";
-      if (title) title.textContent = btn.dataset.title || "";
-      if (body) body.textContent = btn.dataset.body || "";
-      if (tag1) tag1.textContent = btn.dataset.tag1 || "";
-      if (tag2) tag2.textContent = btn.dataset.tag2 || "";
+    const triggerLoop = () => {
+      if (!rafId && isDesktop()) {
+        rafId = requestAnimationFrame(stepSpring);
+      }
+    };
+
+    if (stage) {
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || !isDesktop()) return;
+        pointerActive = true;
+        pointerX = e.clientX;
+        setTargetsFromPointer();
+        triggerLoop();
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        pointerActive = false;
+        springState.forEach((s, i) => {
+          s.targetY = 0;
+          s.targetRot = -22;
+          s.targetScale = 1;
+          s.z = i + 1;
+        });
+        triggerLoop();
+      });
     }
 
-    function scheduleNext() {
-      if (reducedMotion) return;
-      if (timerId) window.clearTimeout(timerId);
-      timerId = window.setTimeout(() => {
-        const nextIdx = (activeIdx + 1) % buttons.length;
-        activate(buttons[nextIdx], nextIdx);
-        scheduleNext();
-      }, 5200);
-    }
-
-    buttons.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        activate(btn, idx);
-        scheduleNext();
+    cards.forEach((card, i) => {
+      card.addEventListener('focus', () => {
+        updateReadout(i);
+        if (isDesktop()) {
+          const rect = card.getBoundingClientRect();
+          pointerActive = true;
+          pointerX = rect.left + rect.width / 2;
+          setTargetsFromPointer();
+          triggerLoop();
+        }
       });
     });
 
-    scheduleNext();
+    // Mobile horizontal scroll focus readout
+    if (deck) {
+      deck.addEventListener(
+        'scroll',
+        () => {
+          if (window.innerWidth >= 900) return;
+          const deckCenter = deck.getBoundingClientRect().left + deck.clientWidth / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+          cards.forEach((c, idx) => {
+            const r = c.getBoundingClientRect();
+            const d = Math.abs(r.left + r.width / 2 - deckCenter);
+            if (d < minDist) {
+              minDist = d;
+              closestIdx = idx;
+            }
+          });
+          updateReadout(closestIdx);
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  // 3. Lightbox Card Inspector
+  const modal = document.getElementById('cardModal');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalClose = document.getElementById('modalClose');
+  const modalImg = document.getElementById('modalImage');
+  const modalCounter = document.getElementById('modalCounter');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalPrev = document.getElementById('modalPrev');
+  const modalNext = document.getElementById('modalNext');
+
+  let modalIndex = 0;
+
+  const renderModal = (idx) => {
+    const safeIdx = (idx + cards.length) % cards.length;
+    modalIndex = safeIdx;
+    const card = cards[safeIdx];
+    const img = card.querySelector('img');
+    if (modalImg && img) {
+      modalImg.src = img.getAttribute('src') || '';
+      modalImg.alt = img.getAttribute('alt') || '';
+    }
+    if (modalCounter) {
+      modalCounter.textContent = `${String(safeIdx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    }
+    if (modalTitle) modalTitle.textContent = card.dataset.title || '';
+    if (modalMeta) modalMeta.textContent = card.dataset.meta || '';
+    if (modalDesc) modalDesc.textContent = card.dataset.desc || '';
+    updateReadout(safeIdx);
+  };
+
+  const openModal = (idx) => {
+    if (!modal || cards.length === 0) return;
+    renderModal(idx);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalClose?.focus();
+  };
+
+  const closeModal = () => {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    cards[modalIndex]?.focus();
+  };
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => openModal(idx));
+  });
+
+  modalClose?.addEventListener('click', closeModal);
+  modalBackdrop?.addEventListener('click', closeModal);
+  modalPrev?.addEventListener('click', () => renderModal(modalIndex - 1));
+  modalNext?.addEventListener('click', () => renderModal(modalIndex + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') renderModal(modalIndex - 1);
+    if (e.key === 'ArrowRight') renderModal(modalIndex + 1);
+  });
+
+  // 4. Scroll-Linked Word-by-Word Manifesto Reveal
+  const manifestoEl = document.getElementById('manifestoText');
+  if (manifestoEl) {
+    const rawWords = manifestoEl.textContent.trim().split(/\s+/);
+    manifestoEl.textContent = '';
+    const spans = rawWords.map((word, idx) => {
+      const span = document.createElement('span');
+      span.className = 'reveal-word';
+      span.textContent = idx < rawWords.length - 1 ? `${word} ` : word;
+      if (prefersReducedMotion) {
+        span.style.opacity = '1';
+      }
+      manifestoEl.appendChild(span);
+      return span;
+    });
+
+    if (!prefersReducedMotion) {
+      let scrollTicking = false;
+      const paintManifesto = () => {
+        scrollTicking = false;
+        const rect = manifestoEl.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const start = vh * 0.86;
+        const end = vh * 0.24;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        const count = spans.length;
+
+        spans.forEach((span, idx) => {
+          const wordPoint = idx / Math.max(1, count - 1);
+          const local = Math.min(1, Math.max(0, (progress - wordPoint * 0.72) / 0.28));
+          span.style.opacity = (0.18 + 0.82 * local).toFixed(3);
+        });
+      };
+
+      const onScroll = () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(paintManifesto);
+        }
+      };
+
+      paintManifesto();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
   }
 })();
